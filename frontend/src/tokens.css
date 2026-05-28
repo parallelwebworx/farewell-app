@@ -1,0 +1,28 @@
+:root {
+  /* Colors */
+  --surface: #fbf9f5;
+  --surface-container-low: #f5f3ef;
+  --surface-container-highest: #e4e2de;
+  --primary: #71585b;
+  --primary-container: #f8d7da;
+  --on-primary: #ffffff;
+  --secondary-container: #e8def8;
+  --tertiary: #476083;
+  --tertiary-container: #cee0ff;
+  --outline-variant: #d2c3c4;
+  --surface-variant: #ece0e0;
+
+  /* Shape */
+  --radius-base: 1rem;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --section-gap: 7rem;
+  --card-gap: 2rem;
+
+  /* Effects */
+  --shadow-ambient: 0 20px 40px rgba(113, 88, 91, 0.06);
+  --glass-blur: 12px;
+  --glass-bg: rgba(251, 249, 245, 0.8);
+  --transition: 300ms ease-in-out;
+}

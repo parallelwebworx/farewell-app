@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HeartSend - Contribute to Sarah's Birthday Card</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#fbf9f5",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#debfc2",
+              "surface-container": "#efeeea",
+              "on-primary-fixed-variant": "#584144",
+              "secondary-fixed-dim": "#fabd00",
+              "background": "#fbf9f5",
+              "primary": "#71585b",
+              "surface-container-highest": "#e4e2de",
+              "tertiary": "#476083",
+              "inverse-primary": "#debfc2",
+              "primary-fixed": "#fcdbde",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "inverse-on-surface": "#f2f0ed",
+              "secondary-container": "#fdc003",
+              "on-background": "#1b1c1a",
+              "on-surface-variant": "#4f4445",
+              "on-secondary-fixed-variant": "#5b4300",
+              "surface-container-high": "#eae8e4",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed-variant": "#2f486a",
+              "outline": "#817475",
+              "on-primary-container": "#755c5f",
+              "on-tertiary-fixed": "#001c3a",
+              "secondary": "#785900",
+              "on-secondary-container": "#6c5000",
+              "on-secondary-fixed": "#261a00",
+              "outline-variant": "#d2c3c4",
+              "surface-tint": "#71585b",
+              "surface-dim": "#dbdad6",
+              "on-surface": "#1b1c1a",
+              "primary-container": "#f8d7da",
+              "on-secondary": "#ffffff",
+              "tertiary-container": "#cee0ff",
+              "tertiary-fixed-dim": "#afc8f0",
+              "inverse-surface": "#30312e",
+              "on-primary": "#ffffff",
+              "error": "#ba1a1a",
+              "surface-bright": "#fbf9f5",
+              "on-primary-fixed": "#281719",
+              "secondary-fixed": "#ffdf9e",
+              "tertiary-fixed": "#d4e3ff",
+              "surface-container-low": "#f5f3ef",
+              "surface-variant": "#e4e2de",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#4b6387"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .font-serif { font-family: 'Noto Serif', serif; }
+      
+      /* Hide scrollbar for the horizontal preview scroll if needed */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fbf9f5]/80 backdrop-blur-md shadow-[0_20px_40px_rgba(113,88,91,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<button class="text-[#71585b] scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-2xl font-serif font-bold text-[#71585b] tracking-tight">HeartSend</h1>
+<button class="text-[#71585b] scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 space-y-8">
+<!-- Hero Header -->
+<section class="space-y-2">
+<h2 class="text-3xl font-serif font-bold text-primary leading-tight">Add your message for Sarah's Birthday!</h2>
+<p class="text-on-surface-variant font-body text-sm">Every word makes this keepsake more special.</p>
+</section>
+<!-- Live Card Preview -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-label text-[11px] font-bold uppercase tracking-widest text-outline">Live Card Preview</h3>
+<span class="flex items-center gap-1.5 text-[10px] font-semibold text-primary/60">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+UPDATING LIVE
+</span>
+</div>
+<div class="relative bg-surface-container-highest rounded-lg p-6 shadow-inner overflow-hidden min-h-[320px] flex flex-col items-center justify-center border-4 border-surface-container" id="card-preview">
+<!-- Decorative elements mirroring the recipient's card view -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-secondary-fixed/10 rounded-full -ml-16 -mb-16 blur-3xl"></div>
+<!-- Card Content -->
+<div class="relative w-full h-full flex flex-col gap-4 text-center">
+<!-- Media Placeholder/Display -->
+<div class="w-full aspect-video bg-surface/50 rounded-lg flex items-center justify-center border-2 border-dashed border-outline-variant/30 overflow-hidden" id="preview-media">
+<div class="text-outline-variant flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-4xl" data-icon="image">image</span>
+<p class="text-[10px] uppercase font-bold tracking-tighter">Media Preview</p>
+</div>
+</div>
+<!-- Message -->
+<div class="flex-grow flex flex-col justify-center px-2">
+<p class="font-serif text-lg md:text-xl text-primary leading-relaxed italic opacity-40" id="preview-text">
+                    "Write something heartwarming below to see it here..."
+                </p>
+</div>
+<!-- Signature -->
+<div class="mt-4 pt-4 border-t border-primary/10">
+<p class="text-[10px] font-label font-bold uppercase tracking-widest text-outline-variant mb-1">With love,</p>
+<p class="font-serif text-2xl text-primary font-bold opacity-40" id="preview-signature">Your Name</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Message Editor Card -->
+<section class="bg-surface-container-lowest rounded-lg p-1 shadow-[0_10px_30px_rgba(113,88,91,0.04)]">
+<div class="bg-surface-container-low rounded-[calc(1rem-4px)] p-6 space-y-4">
+<!-- Rich Text Toolbar -->
+<div class="flex items-center gap-4 text-outline pb-2 border-b border-outline-variant/15">
+<button class="hover:text-primary"><span class="material-symbols-outlined" data-icon="format_bold">format_bold</span></button>
+<button class="hover:text-primary"><span class="material-symbols-outlined" data-icon="format_italic">format_italic</span></button>
+<button class="hover:text-primary"><span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span></button>
+<div class="h-4 w-[1px] bg-outline-variant/30 mx-1"></div>
+<button class="hover:text-primary"><span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span></button>
+</div>
+<!-- Textarea -->
+<textarea class="w-full min-h-[160px] bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline-variant font-body leading-relaxed" id="message-input" oninput="updatePreview()" placeholder="Write something heartwarming..."></textarea>
+<!-- Signature Field -->
+<div class="pt-4 border-t border-outline-variant/15">
+<label class="text-[10px] font-label font-bold uppercase tracking-wider text-outline mb-1 block">Signed by</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 text-primary font-semibold text-lg placeholder:text-outline-variant/50" id="signature-input" oninput="updatePreview()" placeholder="Your Name" type="text"/>
+</div>
+</div>
+</section>
+<!-- Collaborative Presence (Bento-style element) -->
+<div class="bg-tertiary-container/30 rounded-lg p-4 flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a smiling woman with glasses in warm afternoon light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChnspNpse0D2BmsuFSot2mOJpH8CYyPkY-DiQmayIN4wTMJFkbINU3pOwNBun1phh2OoZMOnqJY03hRwFiOK4UPYulyOR3-YBuV4RQrLcAuGfuKp2U2M6gZ0MdZ2_0ZYS3gH68e2d1-bb3XcSFHxj6vfOpPU0H-Mp2dbgkfidsaJk9MZNmYyW7wHQL7QUAcJDQI7-8Uhygsxi4V5UrY4JOdUR652gDrOC9fU1J5enRZ00oQD5va2lJbUvxD65RQgH-yIJVq0HohIk"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold text-on-tertiary-container">
+                    +3
+                </div>
+</div>
+<p class="text-xs font-medium text-on-tertiary-container">Sarah and 3 others are viewing this card</p>
+</div>
+<!-- Media Upload Options -->
+<section class="space-y-4">
+<h3 class="font-label text-[11px] font-bold uppercase tracking-widest text-outline">Personalize with Media</h3>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex flex-col items-center justify-center gap-2 p-6 bg-surface-container-high rounded-lg hover:bg-primary-container transition-all duration-300 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-xs font-semibold text-on-primary-container">Photo or GIF</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-6 bg-surface-container-high rounded-lg hover:bg-primary-container transition-all duration-300 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="sticky_note_2">sticky_note_2</span>
+<span class="text-xs font-semibold text-on-primary-container">Add Sticker</span>
+</button>
+</div>
+</section>
+<!-- Emoji Reactions Row -->
+<section class="space-y-4">
+<h3 class="font-label text-[11px] font-bold uppercase tracking-widest text-outline">Quick Reaction</h3>
+<div class="flex justify-between items-center bg-surface-container-low p-2 rounded-full px-4">
+<button class="text-2xl hover:scale-125 transition-transform duration-200" onclick="addEmoji('🎂')">🎂</button>
+<button class="text-2xl hover:scale-125 transition-transform duration-200" onclick="addEmoji('✨')">✨</button>
+<button class="text-2xl hover:scale-125 transition-transform duration-200" onclick="addEmoji('💖')">💖</button>
+<button class="text-2xl hover:scale-125 transition-transform duration-200" onclick="addEmoji('🎈')">🎈</button>
+<button class="text-2xl hover:scale-125 transition-transform duration-200" onclick="addEmoji('🥳')">🥳</button>
+<button class="p-2 text-primary">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="pt-4">
+<button class="w-full py-5 bg-gradient-to-br from-primary to-primary-container rounded-full text-on-primary font-bold text-lg shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+                Add to Card
+            </button>
+<p class="text-center text-[11px] text-outline mt-4 font-medium">Your message will be visible to all collaborators</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pb-8 pt-2 px-4 bg-[#fbf9f5]/90 backdrop-blur-xl rounded-t-[2rem] shadow-[0_-10px_30px_rgba(113,88,91,0.08)] z-50">
+<button class="flex flex-col items-center justify-center text-[#71585b]/50 p-3 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-sans text-[10px] font-medium tracking-wider uppercase mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-[#f8d7da] text-[#71585b] rounded-full p-3 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-sans text-[10px] font-medium tracking-wider uppercase mt-1">Create</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#71585b]/50 p-3 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="drafts">drafts</span>
+<span class="font-sans text-[10px] font-medium tracking-wider uppercase mt-1">Drafts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#71585b]/50 p-3 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-sans text-[10px] font-medium tracking-wider uppercase mt-1">Account</span>
+</button>
+</nav>
+<script>
+    function updatePreview() {
+        const messageInput = document.getElementById('message-input');
+        const signatureInput = document.getElementById('signature-input');
+        const previewText = document.getElementById('preview-text');
+        const previewSignature = document.getElementById('preview-signature');
+
+        if (messageInput.value.trim() !== '') {
+            previewText.textContent = messageInput.value;
+            previewText.classList.remove('opacity-40');
+            previewText.classList.remove('italic');
+        } else {
+            previewText.textContent = '"Write something heartwarming below to see it here..."';
+            previewText.classList.add('opacity-40');
+            previewText.classList.add('italic');
+        }
+
+        if (signatureInput.value.trim() !== '') {
+            previewSignature.textContent = signatureInput.value;
+            previewSignature.classList.remove('opacity-40');
+        } else {
+            previewSignature.textContent = 'Your Name';
+            previewSignature.classList.add('opacity-40');
+        }
+    }
+
+    function addEmoji(emoji) {
+        const textarea = document.getElementById('message-input');
+        textarea.value += emoji;
+        updatePreview();
+    }
+</script>
+</body></html>
